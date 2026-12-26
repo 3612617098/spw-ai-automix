@@ -1,0 +1,69 @@
+{
+  "configs": [
+    {
+      "title": "AI 智能衔接 · 节拍分析",
+      "config": "config.json",
+      "preferences": [
+        {
+          "type": "list",
+          "title": "推理设备",
+          "key": "device",
+          "entries": [
+            "仅 GPU（CUDA）",
+            "GPU 优先，失败时用 CPU",
+            "仅 CPU"
+          ],
+          "entry_values": [
+            "gpu",
+            "auto",
+            "cpu"
+          ],
+          "default_value": "gpu",
+          "summary": "使用三个 Beat This! Final 模型。保存后重新加载。"
+        },
+        {
+          "type": "switch",
+          "title": "双轨智能衔接（实验）",
+          "key": "mix",
+          "default_value": true,
+          "summary": "每首最多读取前后各 30 秒作为分析素材。实际交叠时长按尾部衰减、下一首起拍和节拍位置动态计算，通常约 3 至 15 秒，不会固定混合 30 秒。"
+        },
+        {
+          "type": "switch",
+          "title": "自动分析",
+          "key": "enabled",
+          "default_value": true,
+          "summary": "分析当前歌曲结尾最多 36 秒。"
+        },
+        {
+          "type": "switch",
+          "title": "提前分析下一首",
+          "key": "ahead",
+          "default_value": true,
+          "summary": "提前分析下一首开头最多 36 秒。"
+        },
+        {
+          "type": "switch",
+          "title": "复用节拍缓存",
+          "key": "cache",
+          "default_value": true,
+          "summary": "关闭后每次换歌重新分析并更新缓存。"
+        },
+        {
+          "type": "switch",
+          "title": "歌名旁状态点",
+          "key": "badge",
+          "default_value": true,
+          "summary": "绿点表示混音通道已准备，红点表示未就绪。"
+        },
+        {
+          "type": "switch",
+          "title": "显示启动与分析通知",
+          "key": "toast",
+          "default_value": false,
+          "summary": "显示缓存命中、推理设备和下一首识别状态。"
+        }
+      ]
+    }
+  ]
+}
